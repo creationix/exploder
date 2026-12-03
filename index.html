@@ -11,9 +11,14 @@
 
 <body>
   <script type="module">
-    // Get rid of any old service workers
-    for (const registration of await navigator.serviceWorker.getRegistrations()) {
-      registration.unregister()
+    if (window.appUpdate) {
+      // Served by revision.studio: use its offline service worker.
+      navigator.serviceWorker?.register("/_revision/sw.js", { scope: "/" }).catch(() => {})
+    } else {
+      // Served elsewhere (GitHub Pages): get rid of any old service workers.
+      for (const registration of await navigator.serviceWorker?.getRegistrations() ?? []) {
+        registration.unregister()
+      }
     }
   </script>
   <script src="app.js" type="module"></script>
